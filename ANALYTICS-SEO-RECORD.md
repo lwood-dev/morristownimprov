@@ -133,8 +133,7 @@ Once published, GA4 → **Reports → Engagement → Events** → `cta_click` wi
 | Ask About This (Sponsors, Monthly Headliner) | `Question about the Monthly Headliner add-on` |
 | Request Our Partner Kit (Sponsors) | `Partner Kit request` |
 | Start the Conversation (Sponsors) | `Interested in sponsoring Morristown Improv` |
-| Request a Performance (Hire Us, private event) | `Private event booking request` |
-| Request a Performance (Hire Us, Share the Laughs) | `Share the Laughs performance request` |
+| Request a Performance (Share the Laughs page, `#hireus`) | `Share the Laughs performance request` |
 
 3. **Fallout rate** = `1 − (emails received ÷ clicks)`, per CTA and/or summed across all of them. A high number (say, over ~30-40%) is a real signal the mailto approach is costing real signups/bookings and worth prioritizing a fix; a low single-digit number means it's working fine as-is and other things are a better use of time.
 

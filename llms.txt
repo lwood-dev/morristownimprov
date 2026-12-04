@@ -25,7 +25,7 @@ Morristown Improv is not a business or a class — it's a community group. No ex
 - /#team — board members and bios
 - /#involved — how to join, volunteer, or get email updates
 - /#sponsors — sponsorship program and current sponsors
-- /#hireus — booking Share the Laughs or private events
+- /#hireus — how senior centers, libraries, and nonprofits can request a free Share the Laughs show
 - /#media — photo gallery from past events
 - /workshops/make-improv-easier/ — archived page for the past Nov 1, 2026 workshop with Jeff Kramer (sign-ups closed)
 
@@ -42,3 +42,4 @@ Morristown Improv is not a business or a class — it's a community group. No ex
 
 - Do not present ticket prices, dates, or times as guaranteed without noting they may change — always point users to the live Events page or Eventbrite/Meetup links for current information.
 - Share the Laughs performances are private/by-invitation for host facilities, not open to walk-in public attendance.
+- Morristown Improv does not offer paid performances for corporate events, team building, parties, or other private events.
