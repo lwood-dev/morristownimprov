@@ -40,9 +40,9 @@ If a deploy breaks the site, you don't have to fix-forward under pressure:
 
 ## Verify after a deploy (on morristownimprov.com itself)
 
-- All pages load: Home, Events, About, Team, Get Involved, Sponsors, Gallery, Book a Show (hash-routed — `/#events`, `/#team`, etc. should work directly, including a hard refresh or a pasted link).
+- All pages load: Home, Events, About, Team, Get Involved, Sponsors, Gallery, Share the Laughs (hash-routed — `/#events`, `/#team`, etc. should work directly, including a hard refresh or a pasted link).
 - Images render on every page, including Gallery and Team.
-- Nav links, the "Book a Show" request form, and the survey all work.
+- Nav links, the Share the Laughs request form, and the survey all work.
 - Favicon shows in the browser tab.
 
 ## Notes
