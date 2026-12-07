@@ -1191,7 +1191,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <li><strong>Where</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Jazzercise+39+E+Hanover+Ave+Morris+Plains+NJ" target="_blank" rel="noopener" style="color: var(--paper-dim); text-decoration: underline; text-decoration-color: var(--line-strong);">Morris Plains Jazzercise, 39 E Hanover Ave, Morris Plains, NJ</a></li>
                 <li><strong>When</strong> Saturday, Dec 12 · 1–4 PM</li>
               </ul>
-              <a class="btn btn-primary" href="https://www.meetup.com/morristown-improv-meet-up/" target="_blank" rel="noopener">See Upcoming Meet-Ups</a>
+              <a class="btn btn-primary" href="https://www.meetup.com/morristown-improv-meet-up/events/317543777/" target="_blank" rel="noopener">RSVP on Meetup</a>
             </div>
 
             <div class="window-card event-card" data-hide-after="2026-12-17T22:00:00-05:00">
@@ -1204,11 +1204,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <p style="font-size:0.92rem;">A live improv show where anyone in the audience can step up and play short-form games — or just watch.</p>
               <ul class="event-meta">
-                <li><strong>Cost</strong> Tickets pending — price TBA</li>
-                <li><strong>Where</strong> <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Morristown+Masonic+Center+39+Maple+Ave+Morristown+NJ" target="_blank" rel="noopener" style="color: var(--paper-dim); text-decoration: underline; text-decoration-color: var(--line-strong);">Morristown Masonic Center, 39 Maple Ave, Morristown, NJ</a></span></li>
-                <li><strong>When</strong> Thursday, Dec 17 · Time TBA</li>
+                <li><strong>Cost</strong> $20 presale (plus fees) / $20 at the door (cash or Venmo)</li>
+                <li><strong>Where</strong> <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Alpha+Wave+Studios+9+Whippany+Road+Whippany+NJ" target="_blank" rel="noopener" style="color: var(--paper-dim); text-decoration: underline; text-decoration-color: var(--line-strong);">Alpha Wave Studios, 9 Whippany Rd, Building A1, Suite 4, Whippany, NJ</a> — free parking</span></li>
+                <li><strong>When</strong> Thursday, Dec 17 · Doors 7:15 PM · Show 7:30–9 PM</li>
               </ul>
-              <a class="btn btn-primary" href="https://www.eventbrite.com/o/morristown-improv-106542133661" target="_blank" rel="noopener">See Upcoming Jams</a>
+              <a id="jamTicketsBtn" class="btn btn-primary" href="https://www.eventbrite.com/e/morristown-improv-monthly-improv-jam-tickets-2006007645869" target="_blank" rel="noopener">Get Tickets</a>
             </div>
 
             <div class="window-card event-card">
@@ -1249,7 +1249,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="good-to-know">
         <span class="gtk-icon" aria-hidden="true">🅿️</span>
-        <p><strong>Good to know:</strong> For the Jams, parking in Morristown can be a sport of its own. We recommend the DeHart Street Garage, or arrive early and grab street parking — then swing by South Street for a drink before heading to Maple Ave.<span data-hide-after="2026-11-19T22:00:00-05:00"> Heads up: the Nov 19 double bill with ComedySportz is at Alpha Wave Studios in Whippany instead, with free parking on site.</span></p>
+        <div>
+          <p><strong>Good to know:</strong></p>
+          <p>For Jams at Alpha Wave Studios in Whippany<span data-hide-after="2026-12-17T22:00:00-05:00"> — like our upcoming Dec 17th Jam —</span> there is free parking on site.</p>
+          <p style="margin-top: 10px;">For the Jams at 39 Maple/Masonic Lodge, parking in Morristown can be a sport of its own. We recommend the DeHart Street Garage, or arrive early and grab street parking — then swing by South Street for a drink before heading to Maple Ave.</p>
+        </div>
       </div>
 
       <p style="margin-top: 20px;"><a href="#" onclick="event.preventDefault(); goTo('media')" style="color: var(--amber); font-weight: 600; text-decoration: none;">📷 See photos from past Meet-Ups &amp; Jams →</a></p>
@@ -2016,10 +2020,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     {
       dateISO: '2026-12-17',
       dateChip: 'Dec 17',
-      homeLead: 'Time TBA',
-      whenLine: 'Thursday, Dec 17 · Time TBA',
-      costLine: 'Tickets pending — price TBA'
-      // Back at the usual home (JAM_DEFAULT_VENUE). Add eventId + eventUrl once the Eventbrite listing is up.
+      homeLead: 'Doors 7:15 PM · Show 7:30 PM',
+      whenLine: 'Thursday, Dec 17 · Doors 7:15 PM · Show 7:30–9 PM',
+      costLine: '$20 presale (plus fees) / $20 at the door (cash or Venmo)',
+      venue: { name: 'Alpha Wave Studios, 9 Whippany Rd, Building A1, Suite 4, Whippany, NJ', mapQuery: 'Alpha+Wave+Studios+9+Whippany+Road+Whippany+NJ', note: 'free parking' },
+      eventId: '2006007645869',
+      eventUrl: 'https://www.eventbrite.com/e/morristown-improv-monthly-improv-jam-tickets-2006007645869'
     }
   ];
   const JAM_NEXT = JAM_UPCOMING.find(function (j) { return j.dateISO >= localTodayISO(); }) || null;
@@ -2246,7 +2252,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // page. After the last date, fall back to the group page instead of a past event.
   const MEETUP_UPCOMING = [
     { dateISO: '2026-11-21' },
-    { dateISO: '2026-12-12' }
+    { dateISO: '2026-12-12', rsvpUrl: 'https://www.meetup.com/morristown-improv-meet-up/events/317543777/' }
   ];
   const MEETUP_GROUP_URL = 'https://www.meetup.com/morristown-improv-meet-up/';
 
