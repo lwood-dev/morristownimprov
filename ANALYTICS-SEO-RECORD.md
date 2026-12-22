@@ -1,6 +1,6 @@
 # Analytics & SEO — Record of What Was Set Up
 
-**Last updated:** 2026-09-11
+**Last updated:** 2026-12-22
 **Purpose:** A plain-English record of the analytics + search setup for morristownimprov.com, so that Liam (or an AI assistant like Claude) can get fully up to speed later without re-deriving anything. If you're an AI: read this file top to bottom and you'll know the current state, where everything lives, and how to make common changes.
 
 > Companion file: `ANALYTICS-SEO-SETUP.md` is the *original step-by-step instructions*. **This file** is the *record of what actually got done* and how to navigate/change it going forward.
@@ -44,8 +44,9 @@ The site now has Google Analytics 4 (GA4) tracking visitors, wired in through Go
 
 ### In the code (`index.html`, committed to GitHub)
 - **GTM snippet** — a `<script>` in `<head>` and a `<noscript>` iframe right after `<body>`, both using container ID `GTM-59ZTZFRZ`. (These started as `GTM-XXXXXXX` placeholders and were swapped for the real ID.)
-- **Virtual pageview tracking** — the site's section-navigation function pushes a `virtual_page_view` event to `dataLayer` on every section change, carrying `page_path` (e.g. `/#events`) and `page_title`. This is what lets analytics see section navigation on a single-page app.
+- **Virtual pageview tracking** — the site's section-navigation function pushes a `virtual_page_view` event to `dataLayer` on every section change, carrying `page_path` (e.g. `/#events`) and `page_title`. This is what lets analytics see section navigation on a single-page app. It is skipped on the first page load (changed 2026-12-22), because the Google tag already counts that view; before that change every landing was counted twice, so page views and engagement rate from earlier dates are inflated.
 - **CTA mailto click tracking** (added 2026-09-11) — every "contact us" style button on the site (email signup, interest survey, volunteer form, hire-us request, sponsor inquiries, etc.) works by building a `mailto:` link and handing it to the browser — it opens the visitor's own mail app with a pre-filled draft, but nothing is actually sent until *they* hit Send there. That's a real gap: a click is not a received email. All of these buttons funnel through one shared `mailTo(subject, bodyLines)` JS function (`index.html`, ~line 1716), so a single `dataLayer.push` there covers every CTA: event `cta_mailto_click`, with `cta_subject` (the exact string used as the email's subject line — matches what shows up in Liam's inbox) and `page_path`. See section 9 for how to use this to measure how much mailto "fallout" is actually happening.
+- **Featured card click tracking** — the Featured Workshop and Featured Show buttons push `featured_workshop_click` (`workshop_id`, `placement`) and `featured_show_click` (`show_id`, `placement`). Like `cta_mailto_click`, these are not visible in GA4 until GTM has a trigger and tag for them.
 - Also at the site root: `sitemap.xml` (lists the homepage for Google) and `llms.txt` (describes the org for AI crawlers).
 
 ### In Google Analytics 4
