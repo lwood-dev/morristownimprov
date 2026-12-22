@@ -1176,12 +1176,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="events-lookahead" data-hide-after="2027-03-01T00:00:00-05:00">
+        <div class="events-lookahead" data-hide-after="2027-05-01T00:00:00-04:00">
           <span class="eyebrow">Looking Ahead</span>
 
           <div class="events-month">
             <div class="events-month-head">
-              <span class="events-month-title">February 2027</span>
+              <span class="events-month-title">February – April 2027</span>
             </div>
             <div class="event-grid">
               <div class="window-card event-card">
@@ -1190,7 +1190,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <span class="event-badge private">Invite Only</span>
                 </div>
                 <p style="font-size:0.92rem;">Free give-back shows for senior centers &amp; retirement communities — not open to the public.</p>
-                <ul class="event-meta" id="stlUpcomingListFeb"></ul>
+                <ul class="event-meta" id="stlUpcomingListSpring"></ul>
                 <button class="btn btn-violet" onclick="goTo('involved', 'bring-us')">Suggest a Facility</button>
               </div>
             </div>
@@ -2255,9 +2255,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   initMeetupCard();
 
   // Share the Laughs — private community shows; past dates drop off automatically.
+  // Source: Marcus's planner, https://morristownimprov.njimprovevents.com/calendar/ (last matched 2026-12-22).
   const STL_UPCOMING = [
+    { dateISO: '2027-01-05', label: 'Jan 5', venue: 'Basking Ridge Senior Wellness Center' },
+    { dateISO: '2027-01-14', label: 'Jan 14', venue: 'Bridgewater Senior Wellness Center' },
+    { dateISO: '2027-01-20', label: 'Jan 20', venue: 'Warrenbrook Senior Wellness Center' },
     { dateISO: '2027-01-26', label: 'Jan 26', venue: 'Parsippany Library' },
-    { dateISO: '2027-02-22', label: 'Feb 22', venue: 'Fanwood Seniors Club' }
+    { dateISO: '2027-02-01', label: 'Feb 1', venue: 'Livingston Seniors' },
+    { dateISO: '2027-02-08', label: 'Feb 8', venue: 'Morristown Senior Center' },
+    { dateISO: '2027-02-17', label: 'Feb 17', venue: 'Long Hill Seniors' },
+    { dateISO: '2027-02-22', label: 'Feb 22', venue: 'Fanwood Seniors Club' },
+    { dateISO: '2027-03-04', label: 'Mar 4', venue: 'Parsippany Library' },
+    { dateISO: '2027-03-10', label: 'Mar 10', venue: 'New Providence Senior Citizens Club' },
+    { dateISO: '2027-04-14', label: 'Apr 14', venue: 'Florham Park Seniors' }
   ];
   function renderSTLGroup(listId, monthStartISO, monthEndISO) {
     const list = document.getElementById(listId);
@@ -2275,7 +2285,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     setSlideDate('uncStlTitle', upcoming.length ? upcoming[0].dateISO : '');
 
     renderSTLGroup('stlUpcomingListJan', '2027-01-01', '2027-02-01');
-    renderSTLGroup('stlUpcomingListFeb', '2027-02-01', '2027-03-01');
+    renderSTLGroup('stlUpcomingListSpring', '2027-02-01', '2027-05-01');
 
     const homeMonth = document.getElementById('uncStlMonth');
     const homeDay = document.getElementById('uncStlDay');
