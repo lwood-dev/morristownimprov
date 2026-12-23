@@ -68,7 +68,7 @@ Pageview tracking, three objects, all **published**:
 
 GA4 → **Reports → Engagement → Events** → `cta_click` shows the count.
 
-**⬜ Still to do in GA4:** to break clicks down per button, register `cta_subject`: **Admin → Custom definitions → Create custom dimension**, scope **Event**, event parameter `cta_subject`. Editor access is enough. It does not apply to clicks from before it is created.
+**✅ Per-button breakdown:** GA4 has an event-scoped custom dimension **`CTA subject`** (event parameter `cta_subject`), created 2026-12-22. It does not apply to clicks from before that. A test click on 2026-12-23 showed up in GA4 Realtime as `cta_click` with `cta_subject` attached.
 
 ### In Google Search Console
 - **Domain property** for `morristownimprov.com` (the Domain type covers www + non-www + http/https all at once).
@@ -123,7 +123,7 @@ GA4 → **Reports → Engagement → Events** → `cta_click` shows the count.
 
 **The method:** compare two counts over the *same date range*:
 
-1. **Clicks (intent)** — from GA4: **Reports → Engagement → Events** → filter to `cta_click` → add `cta_subject` as a secondary dimension (or build an **Exploration** with `cta_subject` as the breakdown) to see click volume per CTA. Counts start 2026-12-22, when the GTM tag was published; the per-button breakdown also needs the `cta_subject` custom dimension (section 4).
+1. **Clicks (intent)** — from GA4: **Reports → Engagement → Events** → filter to `cta_click` → add `cta_subject` as a secondary dimension (or build an **Exploration** with `cta_subject` as the breakdown) to see click volume per CTA. Counts start 2026-12-22, when the GTM tag was published; the per-button breakdown uses the `CTA subject` custom dimension (section 4).
 2. **Received (actual)** — in the `morristownimprov@gmail.com` inbox, search by the exact subject line for the same date range, e.g. `subject:"Email list signup" after:2026/9/1 before:2026/10/1`, and count results. Every CTA sets a fixed, distinct subject (table below), so this is a clean 1:1 match — no guessing which email came from which button.
 
 | CTA (button text, page) | Exact email subject to search |
@@ -144,4 +144,4 @@ GA4 → **Reports → Engagement → Events** → `cta_click` shows the count.
 - A visitor can also reply to a *previous* email with a new message that reuses/alters the subject line, or forward one to someone else who then emails in — minor noise, not worth correcting for at this volume.
 - Give it a decent sample window (at least a few weeks, ideally a full month) before drawing conclusions — early on the numbers will be too small to mean anything.
 
-**Status:** click tracking is live in the site code and in GTM (published 2026-12-22). Not yet confirmed: that clicks are arriving in GA4, and that the `cta_subject` custom dimension exists (section 4). Compare against Gmail only for dates after 2026-12-22, since earlier clicks were never recorded in GA4.
+**Status:** working end to end. The GTM tag was published 2026-12-22 and a test click reached GA4 on 2026-12-23. Compare against Gmail only for dates after 2026-12-22, since earlier clicks were never recorded in GA4.
