@@ -606,6 +606,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .event-badge.tbd { background: rgba(255,255,255,0.08); color: var(--paper-dim); }
   .event-badge.soon { background: rgba(255,210,63,0.12); color: var(--amber-soft); border: 1px dashed rgba(255,210,63,0.4); }
   .event-meta { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-top: 6px; }
+  .event-meta li[hidden] { display: none; }
   .event-meta li { font-size: 0.92rem; color: var(--paper-dim); display: flex; gap: 10px; }
   .event-meta li strong { color: var(--paper); font-weight: 600; min-width: 84px; flex-shrink: 0; }
   .event-card .btn { margin-top: auto; align-self: flex-start; }
@@ -1146,13 +1147,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="events-month-title">January 2027</span>
           </div>
           <div class="event-grid">
-            <div class="window-card event-card">
+            <div class="window-card event-card" data-hide-after="2027-01-16T16:00:00-05:00">
               <div class="event-card-top">
-                <h3>Monthly Meet-Up</h3>
-                <span class="event-badge tbd">Date TBD</span>
+                <div>
+                  <span class="event-date-chip">Jan 16</span>
+                  <h3>Monthly Meet-Up</h3>
+                </div>
               </div>
-              <p style="font-size:0.92rem;">The January Meet-Up date hasn't been confirmed yet — check back soon. Same format as always: improv games for all levels, then food and socializing for anyone who wants it.</p>
-              <a class="btn btn-secondary" href="https://www.meetup.com/morristown-improv-meet-up/" target="_blank" rel="noopener">Follow Us on Meetup</a>
+              <p style="font-size:0.92rem;">Same format as always: improv games for all levels, then food and socializing for anyone who wants it. Check Meetup to confirm the time and place, and to RSVP.</p>
+              <ul class="event-meta">
+                <li><strong>When</strong> Saturday, Jan 16 · usually 1–4 PM</li>
+                <li><strong>Where</strong> <span>Usually <a href="https://www.google.com/maps/search/?api=1&amp;query=Jazzercise+39+E+Hanover+Ave+Morris+Plains+NJ" target="_blank" rel="noopener" style="color: var(--paper-dim); text-decoration: underline; text-decoration-color: var(--line-strong);">Morris Plains Jazzercise, 39 E Hanover Ave</a></span></li>
+              </ul>
+              <a class="btn btn-primary" href="https://www.meetup.com/morristown-improv-meet-up/" target="_blank" rel="noopener">See Upcoming Meet-Ups</a>
             </div>
 
             <div class="window-card event-card">
@@ -1184,6 +1191,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <span class="events-month-title">February – April 2027</span>
             </div>
             <div class="event-grid">
+              <div class="window-card event-card" data-hide-after="2027-03-13T16:00:00-05:00">
+                <div class="event-card-top">
+                  <h3>Monthly Meet-Up</h3>
+                </div>
+                <p style="font-size:0.92rem;">Improv games for all levels, then food and socializing for anyone who wants it. Check Meetup to confirm the time and place, and to RSVP.</p>
+                <ul class="event-meta">
+                  <li data-hide-after="2027-02-13T16:00:00-05:00"><strong>Feb 13</strong> Saturday · usually 1–4 PM</li>
+                  <li><strong>Mar 13</strong> Saturday · usually 1–4 PM</li>
+                  <li><strong>Where</strong> <span>Usually <a href="https://www.google.com/maps/search/?api=1&amp;query=Jazzercise+39+E+Hanover+Ave+Morris+Plains+NJ" target="_blank" rel="noopener" style="color: var(--paper-dim); text-decoration: underline; text-decoration-color: var(--line-strong);">Morris Plains Jazzercise, 39 E Hanover Ave</a></span></li>
+                </ul>
+                <a class="btn btn-primary" href="https://www.meetup.com/morristown-improv-meet-up/" target="_blank" rel="noopener">See Upcoming Meet-Ups</a>
+              </div>
+
               <div class="window-card event-card">
                 <div class="event-card-top">
                   <h3>Share the Laughs</h3>
@@ -2210,7 +2230,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // "next". Add rsvpUrl once a date is posted on Meetup; until then the button goes to the group
   // page. After the last date, fall back to the group page instead of a past event.
   const MEETUP_UPCOMING = [
-    // e.g. { dateISO: '2027-01-23', rsvpUrl: 'https://www.meetup.com/morristown-improv-meet-up/events/...' }
+    // Add rsvpUrl to an entry once you have its event link:
+    //   { dateISO: '...', rsvpUrl: 'https://www.meetup.com/morristown-improv-meet-up/events/...' }
+    { dateISO: '2027-01-16' },
+    { dateISO: '2027-02-13' },
+    { dateISO: '2027-03-13' }
   ];
   const MEETUP_GROUP_URL = 'https://www.meetup.com/morristown-improv-meet-up/';
 
@@ -2239,6 +2263,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (homeMonth) homeMonth.textContent = box.month;
       if (homeDay) homeDay.textContent = box.day;
       if (homeTitle) homeTitle.textContent = 'Morristown Improv Meet-Up — ' + d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      if (homeDetail) homeDetail.textContent = 'Same format as always — socializing, warm-ups, and improv games. Usually 1–4 PM in Morris Plains; check Meetup to confirm.';
       if (homeBtn) { homeBtn.href = btnUrl; homeBtn.textContent = btnText; }
       return;
     }
