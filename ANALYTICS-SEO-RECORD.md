@@ -9,7 +9,7 @@
 
 ## 1. The one-paragraph summary
 
-The site now has Google Analytics 4 (GA4) tracking visitors, wired in through Google Tag Manager (GTM), including custom tracking that reports section-to-section navigation (because the site is a single-page app). Google Search Console is verified and the sitemap is submitted, so Google will index the homepage. Everything is owned by Liam's personal Google account; his partner has Editor access to GA4 and, since 2026-12-22, access to the GTM account. Nothing is secret in this file — the GA4/GTM IDs are already public in the site's HTML.
+The site now has Google Analytics 4 (GA4) tracking visitors, wired in through Google Tag Manager (GTM), including custom tracking that reports section-to-section navigation (because the site is a single-page app). Google Search Console is verified and the sitemap is submitted, so Google will index the homepage. Everything is owned by Liam's personal Google account; his partner has Editor access to GA4 and, since 2026-12-22, access to the GTM account and Search Console. Nothing is secret in this file — the GA4/GTM IDs are already public in the site's HTML.
 
 ---
 
@@ -72,6 +72,7 @@ GA4 → **Reports → Engagement → Events** → `cta_click` shows the count.
 
 ### In Google Search Console
 - **Domain property** for `morristownimprov.com` (the Domain type covers www + non-www + http/https all at once).
+- **Users:** Liam (owner) + partner (added 2026-12-22; permission level not recorded).
 - **Verified** via a **DNS TXT record** (`google-site-verification=...`) added in **Cloudflare** → DNS → Records.
 - **Sitemap submitted** as the full URL `https://www.morristownimprov.com/sitemap.xml`. (Note: for a Domain property, the bare `sitemap.xml` is rejected as "invalid path" — you must give the full URL.)
 
